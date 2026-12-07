@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete</title>
+</head>
+
+<body>
+    <script>
+        let precoCoxinha = 7;
+        let precoSuco = 6;
+        let precoPaoQueijo = 3.5;
+
+        function pulalinha() {
+            document.write("<br>" + "<br>");
+        }
+        function mostra(frase) {
+            document.write(frase);
+            pulalinha();
+        }
+        function calculaSubtotal(preco, qtd) {
+            return preco * qtd;
+        }
+        function aplicaDesconto(valor, percentual) {
+            return valor - (valor * percentual / 100);
+        }
+        function calculaTroco(valorPago, valorTotal) {
+            return valorPago - valorTotal;
+        }
+
+        let nomeCliente = prompt("Qual é o seu Nome?: ");
+        let qtdCoxinha = parseInt(prompt(nomeCliente + ", Quantas Coxinhas você quer?: "));
+        let qtdSuco = parseInt(prompt(nomeCliente + ", Quantos Sucos você quer?: "));
+        let qtdPaoQueijo = parseInt(prompt(nomeCliente + ", Quantos Pães de queijo você quer?: "));
+
+
+        let totalCoxinha = calculaSubtotal(precoCoxinha, qtdCoxinha);
+        let totalSuco = calculaSubtotal(precoSuco, qtdSuco);
+        let totalPaoQueijo = calculaSubtotal(precoPaoQueijo, qtdPaoQueijo);
+
+        let Total = totalCoxinha + totalSuco + totalPaoQueijo;
+
+        let totalComDesconto = aplicaDesconto(Total, 20);
+        let valorPago = parseFloat(prompt(nomeCliente + ", o total com desconto é de " + totalComDesconto + ", quanto você vai pagar?:"));
+        let troco = calculaTroco(valorPago, Total);
+
+        mostra("Pedido de: " + nomeCliente);
+        mostra("Coxinhas R$: " + totalCoxinha);
+        mostra("Sucos R$: " + totalSuco);
+        mostra("Pães de Queijo R$: " + totalPaoQueijo);
+        mostra("Total do pedido R$: " + Total);
+        mostra("Total com Desconto R$: " + totalComDesconto);
+        mostra("Troco de R$: " + troco);
+    </script>
+</body>
+
+</html>
