@@ -44,15 +44,16 @@
 
         let totalComDesconto = aplicaDesconto(Total, 20);
         let valorPago = parseFloat(prompt(nomeCliente + ", o total com desconto é de " + totalComDesconto + ", quanto você vai pagar?:"));
-        let troco = calculaTroco(valorPago, Total);
+        let troco = calculaTroco(valorPago, totalComDesconto);
 
         mostra("Pedido de: " + nomeCliente);
-        mostra("Coxinhas R$: " + totalCoxinha);
-        mostra("Sucos R$: " + totalSuco);
-        mostra("Pães de Queijo R$: " + totalPaoQueijo);
-        mostra("Total do pedido R$: " + Total);
-        mostra("Total com Desconto R$: " + totalComDesconto);
-        mostra("Troco de R$: " + troco);
+        mostra("Coxinhas:  R$ " + totalCoxinha);
+        mostra("Sucos: R$ " + totalSuco);
+        mostra("Pães de Queijo:  R$ " + totalPaoQueijo);
+        mostra("Total do pedido:  R$ " + Total);
+        mostra("Total com 20% de desconto : R$ " + totalComDesconto);
+        mostra("Valor Pago: R$ " + valorPago);
+        mostra("Troco de:  R$ " + troco);
     </script>
 </body>
 
